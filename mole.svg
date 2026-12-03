@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 39">
+  <defs><clipPath id="rim"><rect width="44" height="33" rx="8"/></clipPath></defs>
+  <g clip-path="url(#rim)" stroke="#4c3028" stroke-width="1.2">
+    <path fill="#89614f" d="M8 35V19a14 14 0 0 1 28 0v16z"/>
+    <path fill="#a97c62" stroke="none" d="M12 19a10 10 0 0 1 20-1v7H12z"/>
+    <ellipse cx="22" cy="24" rx="9" ry="6" fill="#e0ab8e" stroke="none"/>
+    <path fill="#713c46" d="M18 21q4-3 8 0 0 3-4 4-4-1-4-4z"/>
+    <path fill="none" stroke-linecap="round" d="m15 24-5-2m5 5-5 1m19-4 5-2m-5 5 5 1m-14-1q2 3 4 0"/>
+    <ellipse cx="16" cy="17" rx="1.4" ry="1.9" fill="#30231f" stroke="none"/>
+    <ellipse cx="28" cy="17" rx="1.4" ry="1.9" fill="#30231f" stroke="none"/>
+    <path fill="#e0ab8e" d="M5 33q0-5 5-5t5 5zm24 0q0-5 5-5t5 5z"/>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Español Whack-a-Mole</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>Español Whack-a-Mole</h1>
+        <nav class="tabs">
+          <button id="tab-play" class="tab active">Play</button>
+          <button id="tab-timeline" class="tab">Timeline</button>
+        </nav>
+      </header>
+
+      <section id="view-play" class="view">
+        <div class="play-bar">
+          <button id="start-btn" class="primary">Start</button>
+          <p id="prompt-type">Type the missing Spanish verb form. 10 seconds per mole.</p>
+          <div class="stats">
+            <span>Score: <strong id="score">0 / 290</strong></span>
+            <span>Streak: <strong id="streak">0</strong></span>
+          </div>
+        </div>
+        <div id="mole-board"></div>
+        <p id="feedback" class="visually-hidden" aria-live="polite"></p>
+        <div id="mole-results"></div>
+        <template id="answer-template">
+          <form id="answer-controls">
+            <input id="answer" type="text" autocomplete="off" spellcheck="false" />
+            <button id="submit-btn">Whack</button>
+          </form>
+        </template>
+      </section>
+
+      <section id="view-timeline" class="view hidden">
+        <div class="panel">
+          <h2>Timeline</h2>
+          <p>
+            The stacked past forms are different viewpoints on the past.
+          </p>
+        </div>
+        <div id="timeline-root"></div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
