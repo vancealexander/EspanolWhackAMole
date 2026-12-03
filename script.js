@@ -246,7 +246,7 @@ function renderMoleResults(container) {
 function renderCurrent() {
   const { slot, retryCount, target, verb, subject } = state.current;
   el.promptType.textContent = `Mole ${slot + 1} of ${MOLE_ROUND_SIZE}${retryCount ? " (rematch)" : ""}`;
-  const board = renderVerbTimeline(verb, state.current, subject);
+  const board = renderVerbTimeline(verb, state.current);
   const row = board.querySelector(".target-hole");
   const controls = el.answerTemplate.content.firstElementChild.cloneNode(true);
   const answer = controls.querySelector("input");
@@ -391,13 +391,12 @@ function renderTimeline() {
   el.timelineRoot.replaceChildren(root);
 }
 
-function renderVerbTimeline(verb, mole = null, subjectKey = null) {
+function renderVerbTimeline(verb, mole = null) {
   const block = document.createElement("article");
   block.className = "verb-block";
   block.innerHTML = `<h3>${verb} <span class="chip">Track: ${trackOfVerb(verb)}</span></h3>`;
   const grid = document.createElement("div");
   grid.className = "timeline-grid";
-  const subjects = subjectKey ? [subjectByKey(subjectKey)] : SUBJECTS;
 
   const lanes = [
     ["past", "Past"],
@@ -409,7 +408,7 @@ function renderVerbTimeline(verb, mole = null, subjectKey = null) {
     lane.className = `lane lane-${era}`;
     lane.innerHTML = `<h4>${label}</h4>`;
     TENSE_KEYS.filter((tense) => FORMS[tense].era === era).forEach((tense) => {
-      lane.appendChild(renderFormCard(verb, tense, mole, subjects));
+      lane.appendChild(renderFormCard(verb, tense, mole));
     });
     grid.appendChild(lane);
   });
@@ -418,12 +417,12 @@ function renderVerbTimeline(verb, mole = null, subjectKey = null) {
   return block;
 }
 
-function renderFormCard(verb, tense, mole, subjects) {
+function renderFormCard(verb, tense, mole) {
   const card = document.createElement("div");
   card.className = "form-card";
   card.innerHTML = `<p class="form-title">${FORMS[tense].icon} ${FORMS[tense].label} (${FORMS[tense].meaning})</p>`;
 
-  subjects.forEach((subject) => {
+  SUBJECTS.forEach((subject) => {
     const key = missKey(verb, subject.key, tense);
     const isHole = mole?.subject === subject.key && mole.target === tense;
     const row = document.createElement(isHole ? "div" : "p");
@@ -480,5 +479,5 @@ el.tabTimeline.addEventListener("click", () => {
 });
 
 el.startBtn.addEventListener("click", startRound);
-el.moleBoard.replaceChildren(renderVerbTimeline("hablar", null, "yo"));
+el.moleBoard.replaceChildren(renderVerbTimeline("hablar"));
 updateStats();
