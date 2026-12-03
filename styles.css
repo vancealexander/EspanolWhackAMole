@@ -22,6 +22,12 @@ body {
   padding: 1rem;
 }
 
+.site-footer {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.site-footer a { color: inherit; }
+
 .topbar {
   display: flex;
   justify-content: space-between;
