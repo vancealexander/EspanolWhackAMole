@@ -97,6 +97,7 @@ const state = {
   moleResults: Array(MOLE_ROUND_SIZE).fill("pending"),
   streak: 0,
   queue: [],
+  decks: new Map(),
   current: null,
   practicedVerbs: new Set(),
   missedKeys: new Set(),
@@ -112,6 +113,8 @@ const el = {
   viewPlay: document.getElementById("view-play"),
   viewTimeline: document.getElementById("view-timeline"),
   startBtn: document.getElementById("start-btn"),
+  verbFilter: document.getElementById("verb-filter"),
+  verbSelect: document.getElementById("verb-select"),
   score: document.getElementById("score"),
   streak: document.getElementById("streak"),
   promptType: document.getElementById("prompt-type"),
@@ -121,10 +124,6 @@ const el = {
   feedback: document.getElementById("feedback"),
   timelineRoot: document.getElementById("timeline-root"),
 };
-
-function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -162,24 +161,24 @@ function missKey(verb, subject, tense) {
   return `${verb}|${subject}|${tense}`;
 }
 
-function createMoleRoundCards() {
-  const cards = [];
-  const targets = shuffle(TENSE_KEYS);
-
-  for (let i = 0; i < MOLE_ROUND_SIZE; i += 1) {
-    const target = targets[i % targets.length];
-    const verb = pick(STARTER_VERBS);
-    const subject = pick(SUBJECTS).key;
-    cards.push({
-      expected: composeForm(verb, target, subject),
-      verb,
-      subject,
-      target,
-      retryCount: 0,
-    });
+function createMoleRoundCards(selection) {
+  let deck = state.decks.get(selection);
+  if (!deck?.length) {
+    const verbs = selection === "all" ? STARTER_VERBS : [selection];
+    deck = shuffle(verbs.flatMap((verb) =>
+      TENSE_KEYS.flatMap((target) =>
+        SUBJECTS.map(({ key: subject }) => ({
+          verb,
+          target,
+          subject,
+          expected: composeForm(verb, target, subject),
+        }))
+      )
+    ));
+    state.decks.set(selection, deck);
   }
 
-  return shuffle(cards).map((card, slot) => ({ ...card, slot }));
+  return deck.splice(0, MOLE_ROUND_SIZE).map((card, slot) => ({ ...card, slot, retryCount: 0 }));
 }
 
 function norm(s) {
@@ -276,6 +275,7 @@ function finishRound() {
   el.promptType.textContent = "Round complete";
   el.startBtn.textContent = "Play again";
   el.startBtn.hidden = false;
+  el.verbFilter.hidden = false;
   renderTimeline();
   switchView("timeline");
   el.timelineRoot.querySelector("button").focus();
@@ -356,13 +356,14 @@ function resolveMole(hit, timedOut = false) {
 function startRound() {
   clearTimers();
   state.showMissedReview = false;
-  state.queue = createMoleRoundCards();
+  state.queue = createMoleRoundCards(el.verbSelect.value);
   state.streak = 0;
   state.score = 0;
   state.moleResults.fill("pending");
   state.practicedVerbs = new Set();
   state.missedKeys = new Set();
   el.startBtn.hidden = true;
+  el.verbFilter.hidden = true;
   switchView("play");
   updateStats();
   nextCard();
@@ -479,5 +480,10 @@ el.tabTimeline.addEventListener("click", () => {
 });
 
 el.startBtn.addEventListener("click", startRound);
+STARTER_VERBS.forEach((verb) => el.verbSelect.add(new Option(verb, verb)));
+el.verbSelect.addEventListener("change", () => {
+  const verb = el.verbSelect.value === "all" ? STARTER_VERBS[0] : el.verbSelect.value;
+  el.moleBoard.replaceChildren(renderVerbTimeline(verb));
+});
 el.moleBoard.replaceChildren(renderVerbTimeline("hablar"));
 updateStats();

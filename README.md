@@ -6,6 +6,8 @@ Each hit earns 10 points, plus 1 per second left and 2 per previous hit in your 
 
 **Timeline** is an untimed reference for *hablar, comer, vivir, tener* and *venir*. After a round it shows the verbs you practised and highlights missed forms.
 
+Every timeline cell can be a question. Choose **All verbs** for 150 possible questions, or pick one verb to practise all 30 of its cells over three rounds. Each selection cycles through its full question pool before reshuffling; missed questions still come back for a rematch.
+
 ## Run locally
 
 Open `index.html` in your browser, or run `python3 -m http.server 8000` from this folder and visit `http://localhost:8000`. No installation, account, or backend is needed.

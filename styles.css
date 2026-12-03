@@ -64,6 +64,14 @@ body {
   gap: 0.6rem 1rem;
 }
 .play-bar p { margin: 0; }
+.verb-filter select {
+  margin-inline-start: 0.25rem;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  font: inherit;
+}
 .stats { margin-inline-start: auto; color: var(--muted); }
 #view-play { gap: 0.55rem; }
 .mole-results {

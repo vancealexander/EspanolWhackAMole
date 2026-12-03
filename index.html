@@ -19,6 +19,11 @@
       <section id="view-play" class="view">
         <div class="play-bar">
           <button id="start-btn" class="primary">Start</button>
+          <label class="verb-filter" id="verb-filter">Verbs
+            <select id="verb-select">
+              <option value="all">All verbs</option>
+            </select>
+          </label>
           <p id="prompt-type">Type the missing Spanish verb form. 10 seconds per mole.</p>
           <div class="stats">
             <span>Score: <strong id="score">0 / 290</strong></span>
@@ -47,6 +52,6 @@
       </section>
     </main>
 
-    <script src="./script.js"></script>
+    <script src="./script.js?v=full-question-pool"></script>
   </body>
 </html>
